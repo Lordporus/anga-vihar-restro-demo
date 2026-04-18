@@ -1,0 +1,7 @@
+{
+  "name": "Anga Vihar Restaurant",
+  "description": "Multi-cuisine family restaurant in Munger, Bihar on NH-80. Experience authentic North Indian, Mughlai, Chinese, and South Indian flavours with a unique drive-through experience.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

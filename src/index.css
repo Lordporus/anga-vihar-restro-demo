@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --color-anga-bg: #050505;
+  --color-anga-accent: #D4AF37;
+  --color-anga-white: #FFFFFF;
+  --color-anga-dim: rgba(255, 255, 255, 0.4);
+  --color-anga-green: #27AE60;
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-anga-bg text-anga-white font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .vertical-rl {
+    writing-mode: vertical-rl;
+  }
+}
+
+/* Micro-Interactions */
+@keyframes ripple {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(4); opacity: 0; }
+}
+.ripple-element {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes idle-glow {
+  0% { box-shadow: 0 0 5px 0px rgba(212, 175, 55, 0.2); }
+  50% { box-shadow: 0 0 20px 5px rgba(212, 175, 55, 0.6); }
+  100% { box-shadow: 0 0 5px 0px rgba(212, 175, 55, 0.2); }
+}
+.idle-glow {
+  animation: idle-glow 2s infinite ease-in-out !important;
+}
+
+/* Performance Guard Fallbacks */
+.low-perf-mode * {
+  animation-duration: 0.01s !important;
+  transition-duration: 0.01s !important;
+}
+
+/* Heatmap Overlay */
+.heatmap-point {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, rgba(255,0,0,0.8) 0%, rgba(255,0,0,0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
